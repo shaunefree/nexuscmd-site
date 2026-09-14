@@ -106,6 +106,10 @@ async function run() {
   const hub = pages['/nibblenation'] || '';
   for (const card of HUB_CARDS) check(`hub shows card "${card}"`, hub.includes(card));
 
+  check('Hub offers AGM launch', hub.includes('href="/nibblenation/certification?role=AGM"'));
+  check('Simulator offers AGM start', pages['/nibblenation/certification'].includes('START AGM CERTIFICATION'));
+  check('Store Manager stays planned', hub.includes('Store Manager &mdash; Coming Soon'));
+
   // Session hygiene, from the cookie the successful sign-in issued: not readable by
   // scripts, not sent cross-site, and (in production) only over HTTPS.
   check('session cookie is HttpOnly', /httponly/i.test(cookieFlags));

@@ -48,7 +48,7 @@ false confirmation.
 | `/nibblenation` | Hub: Start Here tutorial, Company Systems links, tools, and the Training Library |
 | `/nibblenation/interview` | The interview simulator |
 | `/nibblenation/inventory` | Inventory Conversion Calculator (counts/weights → Altametrics decimals) |
-| `/nibblenation/certification` | NNLC Shift Manager Certification Simulator (full-shift, offline scoring; AGM/Store Manager locked until built) |
+| `/nibblenation/certification` | NNLC Shift Manager and AGM Certification Simulator (full-shift, offline scoring; use `?role=AGM` for AGM; Store Manager remains planned) |
 | `/nibblenation/art-test` | Series 03 A.R.T. Shift Leader assessment (13 questions; graded server-side in `api/_nn/art.js` — the answer key never reaches the browser; pass mark 11/13; printable result) |
 | `/nibblenation/art-test/submit` | Server-side grading endpoint |
 | `/nibblenation/art-test-agm` | Series 03 AGM assessment (9 auto-graded, pass 8/9, + written scenario for manager review; key server-side only) |
@@ -121,3 +121,21 @@ The hub plays the 33 modules in teaching order, which is **not** filename order 
 is last. The source of truth is `NNLA/NNYT/RUNNING_ORDER.md`; the hub, `files.js`
 and that document were verified identical (order, numbering, titles, durations and
 all six `ESCALATE ALWAYS` chips) on 2026-08-24. Re-check after any re-render.
+
+## AGM simulator release — 2026-09-14
+
+Shaun authorized unlocking AGM alongside Shift Manager. The Hub AGM launch link uses
+`/nibblenation/certification?role=AGM`. The wrapper permits AGM and defaults all other
+role values to Shift Manager; staff authentication is unchanged. The simulator
+home and tutorial also offer an AGM start button.
+
+Regenerate the protected bundle with
+`node api/_nn/build-simulator.cjs /path/to/NNLC_Simulator_M1`. The generator reads
+the existing validated engine without modifying it, applies the Hub release copy
+and entry points, then bundles with esbuild 0.28.2. Generated source stays under
+`api/_nn`; never copy it into the public static tree.
+
+Technical AGM validation is recorded in the simulator source’s
+`AGM_INDEPENDENT_VALIDATION.md`. This release does not assert a completed human AGM
+playtest. Certification scoring, role authority, and Store Manager availability
+are unchanged.
