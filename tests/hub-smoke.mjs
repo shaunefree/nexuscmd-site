@@ -24,6 +24,8 @@ const RETRY_WAIT_MS = Number(process.env.SMOKE_RETRY_WAIT_MS || 20000);
 // Every protected route the hub serves, with a string that only the real page carries.
 const ROUTES = [
   ['/nibblenation', 'Team Resources'],
+  ['/nibblenation/hr', 'Human Resources'],
+  ['/nibblenation/hr/handbook', '%PDF'],
   ['/nibblenation/inventory', 'Inventory'],
   ['/nibblenation/offboarding', 'Offboarding'],
   ['/nibblenation/interview', 'Interview'],
@@ -42,7 +44,7 @@ const HUB_CARDS = [
   'Company Systems',
   'Interview Simulator',
   'Inventory Calculator',
-  'Employee Offboarding',
+  'Human Resources',
   'Training Library',
   'A.R.T.',
   'Avoidable Moments'

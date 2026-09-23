@@ -15,6 +15,7 @@ const ART = require('./_nn/art.js');
 const LINKS = require('./_nn/links.js');
 const SIMULATOR = require('./_nn/simulator.js');
 const COURSE = require('./_nn/course.js');     // Avoidable Moments course + role-play playbook
+const HR = require('./_nn/hr.js');
 
 const STORAGE = 'https://tgxjsdlfvstdmfpkjurg.supabase.co/storage/v1';
 const BUCKET = 'nn-training';
@@ -24,9 +25,10 @@ const LINK_TTL = 2 * 60 * 60;              // signed video links live 2 hours
 const COOKIE = 'nn_session';
 const TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 const PATH = '/nibblenation';
-const OFFBOARDING_CARD = '<div class="feature offboarding-card"><h2>Employee Offboarding</h2>' +
-  '<p>Document a resignation or termination and submit the management separation record.</p>' +
-  '<a class="btn" href="/nibblenation/offboarding">Open offboarding form</a></div>';
+const HR_CARD = '<div class="feature human-resources-card"><div class="eyebrow">Management</div>' +
+  '<h2>Human Resources</h2>' +
+  '<p>Open employee offboarding, download the current handbook, reach upper management, and check for acknowledgement forms.</p>' +
+  '<a class="btn" href="/nibblenation/hr">Open Human Resources</a></div>';
 const START_CARD = '<div class="feature start-here-card"><h2>Start Here — New to the Hub?</h2>' +
   '<p>A six-minute guided tour of everything on this page — every tool, every training series, and how to use them. Watch it once and you know the whole hub.</p>' +
   '<a class="btn" href="/nibblenation/v/Nibble_Nation_Hub_Tutorial" target="_blank" rel="noopener">Watch the hub tutorial (6 min)</a></div>';
@@ -110,7 +112,7 @@ function setCookie(token) {
 }
 const CLEAR = COOKIE + '=; Path=' + PATH + '; HttpOnly; Secure; SameSite=Lax; Max-Age=0';
 
-function hubWithOffboarding() {
+function hubWithResources() {
   const marker = '<div class="sec">';
   let hub = ASSETS.hub;
   // The interview simulator card ships baked into ASSETS.hub above the
@@ -128,7 +130,7 @@ function hubWithOffboarding() {
   if (hub.indexOf(marker) < 0) return hub;
   return hub.replace(marker, START_CARD + '\n\n  ' + LINKS.CARD +
     (interviewCard ? '\n\n  ' + interviewCard : '') +
-    '\n\n  ' + INVENTORY_CARD + '\n\n  ' + OFFBOARDING_CARD + '\n\n  ' + marker);
+    '\n\n  ' + INVENTORY_CARD + '\n\n  ' + HR_CARD + '\n\n  ' + marker);
 }
 
 module.exports = async function handler(req, res) {
@@ -169,7 +171,15 @@ module.exports = async function handler(req, res) {
 
   if (!signedIn) return send(res, 401, ASSETS.login);
 
-  if (p === '') return send(res, 200, hubWithOffboarding());
+  if (p === '') return send(res, 200, hubWithResources());
+  if (p === 'hr') {
+    if (req.method !== 'GET') return send(res, 405, 'Method not allowed.');
+    return send(res, 200, HR.PAGE);
+  }
+  if (p === 'hr/handbook') {
+    if (req.method !== 'GET') return send(res, 405, 'Method not allowed.');
+    return HR.sendHandbook(res);
+  }
   if (p === 'offboarding') {
     if (req.method !== 'GET') return send(res, 405, 'Method not allowed.');
     return send(res, 200, OFFBOARDING.FORM);

@@ -109,7 +109,10 @@ test('protected router gates offboarding and preserves interview routing', async
   assert.match(interview.body, /Interview/);
   const hub = response();
   await nn({ method: 'GET', query: { p: '' }, headers: { cookie } }, hub);
-  assert.match(hub.body, /Open offboarding form/);
+  assert.match(hub.body, /Open Human Resources/);
+  const hr = response();
+  await nn({ method: 'GET', query: { p: 'hr' }, headers: { cookie } }, hr);
+  assert.match(hr.body, /Open offboarding form/);
 });
 
 test('missing Resend configuration fails safely without confirmation', async () => {
