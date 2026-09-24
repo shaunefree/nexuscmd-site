@@ -46,8 +46,9 @@ false confirmation.
 | URL | What |
 |---|---|
 | `/nibblenation` | Hub: Start Here tutorial, Company Systems links, tools, and the Training Library |
-| `/nibblenation/hr` | Protected Human Resources section: offboarding, handbook, management contacts, and acknowledgement-form status |
+| `/nibblenation/hr` | Protected Human Resources section: offboarding, handbook, manager forms, and management contacts |
 | `/nibblenation/hr/handbook` | Authenticated PDF download for the revised provisional 2026-2027 handbook |
+| `/nibblenation/hr/manager-forms` | Authenticated PDF download for the revised provisional 2026-2027 manager forms and required acknowledgments |
 | `/nibblenation/interview` | The interview simulator |
 | `/nibblenation/inventory` | Inventory Conversion Calculator (counts/weights → Altametrics decimals) |
 | `/nibblenation/certification` | NNLC Shift Manager and AGM Certification Simulator (full-shift, offline scoring; use `?role=AGM` for AGM; Store Manager remains planned) |
@@ -88,11 +89,15 @@ the page containing it.
 The Hub groups HR materials under `/nibblenation/hr`. The section links to the
 existing protected offboarding form, serves the owner-supplied revised provisional
 2026-2027 handbook as an authenticated download, and lists the fixed upper-management
-email contacts already used by the offboarding workflow. The separate management
-acknowledgement form remains visibly marked as pending until its source is supplied.
+email contacts already used by the offboarding workflow. It also serves the
+owner-supplied revised provisional 2026-2027 manager forms and required
+acknowledgments packet as a second authenticated download.
 
-The handbook binary stays under `api/_nn/`; it is returned only after `api/nn.js`
+Both PDF binaries stay under `api/_nn/`; each is returned only after `api/nn.js`
 validates the signed Hub session. Do not place HR documents in the public static tree.
+Each download is pinned to its exact bytes by a SHA-256 assertion in
+`tests/hr.test.mjs`, so replacing a document is a deliberate change that updates the
+hash alongside the file.
 
 ## Employee offboarding
 

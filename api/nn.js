@@ -180,6 +180,10 @@ module.exports = async function handler(req, res) {
     if (req.method !== 'GET') return send(res, 405, 'Method not allowed.');
     return HR.sendHandbook(res);
   }
+  if (p === 'hr/manager-forms') {
+    if (req.method !== 'GET') return send(res, 405, 'Method not allowed.');
+    return HR.sendManagerForms(res);
+  }
   if (p === 'offboarding') {
     if (req.method !== 'GET') return send(res, 405, 'Method not allowed.');
     return send(res, 200, OFFBOARDING.FORM);

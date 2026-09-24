@@ -1,10 +1,14 @@
-/* Protected Human Resources page and handbook download for Nibble Nation. */
+/* Protected Human Resources page and document downloads for Nibble Nation. */
 const fs = require('fs');
 const path = require('path');
 
 const HANDBOOK_SOURCE = 'nibble-nation-employee-handbook-2026-2027.pdf';
 const HANDBOOK_DOWNLOAD = 'Nibble-Nation-Employee-Handbook-and-Management-Field-Guide-2026-2027.pdf';
 const HANDBOOK_PATH = path.join(__dirname, HANDBOOK_SOURCE);
+
+const FORMS_SOURCE = 'nibble-nation-manager-forms-acknowledgments-2026-2027.pdf';
+const FORMS_DOWNLOAD = 'Nibble-Nation-Manager-Forms-and-Required-Acknowledgments-2026-2027.pdf';
+const FORMS_PATH = path.join(__dirname, FORMS_SOURCE);
 
 const PAGE = `<!doctype html>
 <html lang="en">
@@ -28,21 +32,21 @@ const PAGE = `<!doctype html>
     <article class="card"><div class="meta">Employee records</div><h2>Employee Offboarding</h2><p>Document a resignation or termination and submit the management separation record through the existing protected workflow.</p><a class="btn" href="/nibblenation/offboarding">Open offboarding form</a></article>
     <article class="card"><div class="meta">2026-2027 revised provisional edition</div><h2>Employee Handbook and Management Field Guide</h2><p>Download the management-supplied handbook. The file is 194 pages and remains protected by the Hub sign-in.</p><a class="btn" href="/nibblenation/hr/handbook" download>Download handbook PDF</a></article>
     <article class="card"><div class="meta">Upper management</div><h2>Email Contacts</h2><p>Use these addresses for management review, escalation, and HR follow-up.</p><div class="contacts"><div class="contact"><b>Shaun Hudley</b><a href="mailto:shaun@nibblenation.com">shaun@nibblenation.com</a></div><div class="contact"><b>T. Harvey</b><a href="mailto:t.harvey@nibblenation.com">t.harvey@nibblenation.com</a></div></div></article>
-    <article class="card pending"><div class="meta">Document pending</div><h2>Management Acknowledgement Form</h2><p>A separate downloadable management acknowledgement form will be added here when the source file is supplied.</p><span class="btn disabled" aria-disabled="true">Download coming soon</span></article>
+    <article class="card"><div class="meta">2026-2027 revised provisional edition</div><h2>Manager Forms and Required Acknowledgments</h2><p>Download the management-supplied forms packet, including the required acknowledgements. The file is 42 pages and remains protected by the Hub sign-in.</p><a class="btn" href="/nibblenation/hr/manager-forms" download>Download forms PDF</a></article>
   </section>
-  <div class="note"><strong>Document status:</strong> The handbook is labeled revised provisional. Use the current management-approved version and replace this download when a final edition is issued.</div>
+  <div class="note"><strong>Document status:</strong> The handbook and the manager forms packet are both labeled revised provisional. Use the current management-approved versions and replace these downloads when a final edition is issued.</div>
   <footer>Nibble Nation internal management resource. Authentication is required.</footer>
 </main>
 </body>
 </html>`;
 
-function sendHandbook(res) {
+function sendDocument(res, source, filename, label) {
   try {
-    const pdf = fs.readFileSync(HANDBOOK_PATH);
+    const pdf = fs.readFileSync(source);
     res.statusCode = 200;
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Length', String(pdf.length));
-    res.setHeader('Content-Disposition', `attachment; filename="${HANDBOOK_DOWNLOAD}"`);
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
     res.setHeader('Cache-Control', 'private, no-store, max-age=0');
     res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -51,8 +55,24 @@ function sendHandbook(res) {
     res.statusCode = 503;
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'private, no-store, max-age=0');
-    return res.end('<!doctype html><meta charset="utf-8"><title>Handbook unavailable</title><p style="font:16px system-ui;padding:40px">The handbook download is temporarily unavailable. <a href="/nibblenation/hr">Return to Human Resources</a>.</p>');
+    return res.end(`<!doctype html><meta charset="utf-8"><title>${label} unavailable</title><p style="font:16px system-ui;padding:40px">The ${label.toLowerCase()} download is temporarily unavailable. <a href="/nibblenation/hr">Return to Human Resources</a>.</p>`);
   }
 }
 
-module.exports = { PAGE, sendHandbook, HANDBOOK_PATH, HANDBOOK_DOWNLOAD };
+function sendHandbook(res) {
+  return sendDocument(res, HANDBOOK_PATH, HANDBOOK_DOWNLOAD, 'Handbook');
+}
+
+function sendManagerForms(res) {
+  return sendDocument(res, FORMS_PATH, FORMS_DOWNLOAD, 'Manager forms');
+}
+
+module.exports = {
+  PAGE,
+  sendHandbook,
+  sendManagerForms,
+  HANDBOOK_PATH,
+  HANDBOOK_DOWNLOAD,
+  FORMS_PATH,
+  FORMS_DOWNLOAD,
+};
