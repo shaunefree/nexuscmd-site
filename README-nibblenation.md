@@ -117,20 +117,26 @@ public file storage.
 ## Inventory calculator
 
 Served from the generated `api/_nn/inventory.js` (single self-contained page,
-inline CSS/JS/catalog). Source of truth for the calculator lives at
-`~/Downloads/NN_Documents_and_Tools/3 Inventory Calculator/inventory-calculator/`
-— edit `inventory-data.js` there, run its tests, and regenerate rather than
-hand-editing the module. Owner-confirmed package bases applied 2026-08-31
-(Mtn Dew 12/case, thin crust 20/bag, sauces counted by container). Five fields
-still show `CONVERSION BASIS REQUIRED` — see that folder's README.
+inline CSS/JS/catalog). Source of truth for the calculator lives in iCloud Drive
+under `00_INBOX/Downloads Review 2026-09-21/NN_Documents_and_Tools/3 Inventory Calculator/inventory-calculator/`
+(not Downloads or Desktop — verified 2026-09-29) — edit `inventory-data.js`
+there, run its tests, and regenerate rather than hand-editing the module.
+Owner-confirmed package bases applied 2026-08-31 (Mtn Dew 12/case, thin crust
+20/bag, sauces counted by container). Mozzarella 4/4# CASE/BAG and Chicken
+Wings ORDER(8) switched from `nobasis` to `plain` whole-unit counting
+2026-09-29 (owner-confirmed, matching the Pepper Rings precedent — no invented
+weight/count basis). No fields currently show `CONVERSION BASIS REQUIRED`;
+see that folder's README for how to reintroduce one if a future item needs it.
 
 ## Still to do
 
 - ~~Video re-render~~ **DONE (owner-confirmed live 2026-08-31):** modules re-rendered
   against Field Guide v3.4, master file live. See `NNLA/NNYT/RUNNING_ORDER.md`.
-- Calculator: mozzarella 4/4# CASE/BAG and chicken wings ORDER(8) conversions are
-  derivable from their labels, pending owner sign-off; owner plans to weigh the
-  by-container sauce items later for real oz bases.
+- ~~Calculator: mozzarella 4/4# CASE/BAG and chicken wings ORDER(8)~~ **DONE
+  (owner-confirmed 2026-09-29):** switched to `plain` whole-unit counting,
+  matching the Pepper Rings precedent, rather than deriving a weight basis from
+  the label. Owner still plans to weigh the by-container sauce items later for
+  real oz bases.
 
 ## Running order
 
