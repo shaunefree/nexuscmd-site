@@ -125,7 +125,13 @@ Owner-confirmed package bases applied 2026-08-31 (Mtn Dew 12/case, thin crust
 20/bag, sauces counted by container). Mozzarella 4/4# CASE/BAG and Chicken
 Wings ORDER(8) switched from `nobasis` to `plain` whole-unit counting
 2026-09-29 (owner-confirmed, matching the Pepper Rings precedent — no invented
-weight/count basis). No fields currently show `CONVERSION BASIS REQUIRED`;
+weight/count basis). Also 2026-09-29 (owner-confirmed): every BAG/CASE column
+whose weight is printed on the count sheet label (e.g. `BAG (5LB)`, `BAG (2LBS)`,
+`BAG (12.5LB)`, `CASE (20LBS)`) switched from whole-unit to `container` at that
+label weight, so an open bag can be weighed and converts to a decimal. The gallon
+sauces/jars (Pepper Rings, Buffalo, BBQ, Garlic Parm, Crazy Bread Spread, Release
+Oil, Sauce) are still whole-container counts until their label net weights are
+added. No fields currently show `CONVERSION BASIS REQUIRED`;
 see that folder's README for how to reintroduce one if a future item needs it.
 
 ## Still to do
