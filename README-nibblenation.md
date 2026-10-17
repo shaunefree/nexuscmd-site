@@ -133,6 +133,14 @@ sauces/jars (Pepper Rings, Buffalo, BBQ, Garlic Parm, Crazy Bread Spread, Releas
 Oil, Sauce) are still whole-container counts until their label net weights are
 added. No fields currently show `CONVERSION BASIS REQUIRED`;
 see that folder's README for how to reintroduce one if a future item needs it.
+Since 2026-10-17 any item with both a weighable container column and an LB column
+(15 products: the 5/2/12.5/15/27 lb bags and the 20 lb string cheese case) shows a
+"weigh it once" note, because weighing the same open bag in both sections counts it
+twice. The rule is generic (`Calc.doubleWeighUnits`), not a product list.
+
+**Regenerate** with `node api/_nn/build-inventory.cjs "<source>/inventory-calculator"`.
+It runs the calculator's own test suite first and writes nothing if a test fails.
+Run unchanged against the 2026-09-29 source, it reproduced the live page byte-for-byte.
 
 ## Still to do
 
