@@ -97,7 +97,95 @@ nav { position: sticky; top: 0; z-index: 100; background: rgba(13,13,13,0.95); b
 .nav-dropdown-menu a { display: block; padding: 12px 18px; font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.12em; color: #9A9080; text-transform: uppercase; border-bottom: 1px solid rgba(201,168,76,0.18); text-decoration: none; }
 .nav-dropdown-menu a:last-child { border-bottom: none; }
 .nav-dropdown-menu a:hover { color: #C9A84C; background: rgba(201,168,76,0.05); }
-@media (max-width: 768px) { .nav-links { display: none; } }
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 200;
+}
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--gold, #C9A84C);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+  transform-origin: center;
+}
+.nav-hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav-mobile {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 0; right: 0;
+  background: rgba(8,8,8,0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  z-index: 99;
+  transform: translateY(-8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.22s ease, opacity 0.2s ease;
+}
+.nav-mobile.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.nav-mobile-inner {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5em 2em 2em;
+  gap: 0.25em;
+}
+.nav-mobile-inner a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8em;
+  letter-spacing: 0.12em;
+  color: var(--text-dim, #aaa);
+  padding: 0.75em 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: color 0.2s;
+}
+.nav-mobile-inner a:last-child { border-bottom: none; }
+.nav-mobile-inner a:hover, .nav-mobile-inner a.active { color: var(--gold, #C9A84C); }
+.nav-mobile-inner .btn-nav-mobile {
+  margin-top: 1em;
+  text-align: center;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 5px;
+  padding: 0.75em 1em;
+  color: var(--gold, #C9A84C) !important;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78em;
+  letter-spacing: 0.12em;
+}
+
+
+@media (max-width: 768px) { .nav-hamburger { display: flex; } .nav-mobile { display: block; } }
+@media (max-width: 768px) {
+  nav { padding: 0 1rem; gap: 8px; }
+  .nav-links { display: none; }
+  .nav-brand { min-width: 0; gap: 6px; }
+  .nav-brand span { font-size: clamp(0.65rem, 2.6vw, 1rem); }
+  .nav-cta { margin-left: auto; padding: 8px; font-size: 0.62rem; }
+  .nav-hamburger { flex-shrink: 0; }
+  .nav-mobile { max-height: calc(100dvh - 64px); overflow-y: auto; }
+  .nav-mobile:not(.open) { visibility: hidden; }
+}
+@media (max-width: 360px) { nav { padding: 0 8px; } .nav-brand img { width: 22px; height: 22px; } }
 </style>
   <script defer data-domain="nexuscmd.io" src="https://plausible.io/js/script.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nexuscmd.io/"},{"@type":"ListItem","position":2,"name":"Resources","item":"https://nexuscmd.io/resources"},{"@type":"ListItem","position":3,"name":"AI Tools for Restaurant Managers","item":"https://nexuscmd.io/ai-tools-for-restaurant-managers"}]}</script>
@@ -131,7 +219,26 @@ nav { position: sticky; top: 0; z-index: 100; background: rgba(13,13,13,0.95); b
     </div>
   </div>
   <a href="https://nexuscmd.io/pricing" class="nav-cta">Start Free — 14 Days</a>
+  <button type="button" class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-controls="nav-mobile" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
+  <div class="nav-mobile" id="nav-mobile">
+    <div class="nav-mobile-inner">
+      <a href="https://nexuscmd.io/about">About</a>
+      <a href="https://nexuscmd.io/faq">FAQ</a>
+      <a href="https://nexuscmd.io/pricing">Pricing</a>
+      <a href="https://nexuscmd.io/resources">Resources</a>
+      <a href="https://nexuscmd.io/examples">Examples</a>
+      <a href="https://nexuscmd.io/founder">Founder</a>
+      <a href="https://nexuscmd.io/feedback">Feedback</a>
+      <a href="https://nexuscmd.io/how-to-handle-crew-conflict">Crew Conflict</a>
+      <a href="https://nexuscmd.io/ai-tools-for-restaurant-managers" class="active" aria-current="page">AI Tools</a>
+      <a href="https://nexuscmd.io/employee-accountability-restaurants">Accountability</a>
+      <a href="https://nexuscmd.io/restaurant-manager-daily-debrief">Daily Debrief</a>
+      <a href="https://nexuscmd.io/how-nexus-command-works">How It Works</a>
+      <a href="https://nexuscmd.io/restaurant-leadership-coaching">Leadership Coaching</a>
+      <a href="https://nexuscmd.io/ai-for-shift-leaders">Shift Leaders</a>
+    </div>
+  </div>
   <div class="hero">
     <div class="hero-label">Restaurant AI Guide</div>
     <h1>AI Tools for Restaurant Managers — What's Actually Worth Using</h1>
@@ -238,6 +345,23 @@ nav { position: sticky; top: 0; z-index: 100; background: rgba(13,13,13,0.95); b
       });
     });
   })();
+</script>
+<script>
+(function () {
+  var button = document.getElementById('nav-hamburger');
+  var menu = document.getElementById('nav-mobile');
+  function setOpen(open) {
+    menu.classList.toggle('open', open);
+    button.classList.toggle('active', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  }
+  button.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function (event) { if (event.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); button.focus(); } });
+  document.addEventListener('click', function (event) { if (!menu.contains(event.target) && !button.contains(event.target)) setOpen(false); });
+  window.matchMedia('(max-width: 768px)').addEventListener('change', function (event) { if (!event.matches) setOpen(false); });
+})();
 </script>
 </body>
 </html>
